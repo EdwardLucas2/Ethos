@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import React from 'react';
 import { SignOutButton } from '../sign-out-button';
 import { useAuth } from '@/src/context/AuthContext';
 
