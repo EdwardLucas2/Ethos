@@ -23,14 +23,14 @@ afterEach(() => {
 });
 
 describe('SignOutButton', () => {
-    it('renders the sign out label', () => {
-        render(<SignOutButton />);
+    it('renders the sign out label', async () => {
+        await render(<SignOutButton />);
         expect(screen.getByText('SIGN OUT')).toBeTruthy();
     });
 
     it('calls signOut when pressed', async () => {
-        render(<SignOutButton />);
-        fireEvent.press(screen.getByTestId('sign-out-button'));
+        await render(<SignOutButton />);
+        await fireEvent.press(screen.getByTestId('sign-out-button'));
         await waitFor(() => {
             expect(mockSignOut).toHaveBeenCalledTimes(1);
         });
@@ -38,9 +38,10 @@ describe('SignOutButton', () => {
 
     it('hides the label and shows a spinner while sign-out is in progress', async () => {
         mockSignOut.mockReturnValue(new Promise(() => {})); // never resolves
-        render(<SignOutButton />);
+        await render(<SignOutButton />);
 
-        fireEvent.press(screen.getByTestId('sign-out-button'));
+        // Not awaited: the handler never settles, so awaiting would wait forever.
+        void fireEvent.press(screen.getByTestId('sign-out-button'));
 
         await waitFor(() => {
             expect(screen.queryByText('SIGN OUT')).toBeNull();

@@ -23,6 +23,11 @@ const config: StorybookConfig = {
                     'expo-router': path.resolve(__dirname, 'mocks/expo-router.tsx'),
                     // expo-haptics has no web implementation
                     'expo-haptics': path.resolve(__dirname, 'mocks/expo-haptics.ts'),
+                    // Removed in RN 0.88 but still imported by react-native-svg's web build
+                    '@react-native/assets-registry/registry': path.resolve(
+                        __dirname,
+                        'mocks/assets-registry.ts'
+                    ),
                     // AntDesign from @expo/vector-icons has no web build — stub with a text-based mock
                     '@expo/vector-icons/AntDesign': path.resolve(
                         __dirname,
