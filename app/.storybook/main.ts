@@ -6,7 +6,7 @@ import path from 'path';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const config: StorybookConfig = {
-    stories: ['../components/**/*.stories.@(ts|tsx)', '../app/**/*.stories.@(ts|tsx)'],
+    stories: ['../components/**/*.stories.@(ts|tsx)', '../src/stories/**/*.stories.@(ts|tsx)'],
     framework: {
         name: '@storybook/react-native-web-vite',
         options: {},

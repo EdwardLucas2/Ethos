@@ -18,7 +18,7 @@ import {
     View,
     type TextInputInstance,
 } from 'react-native';
-import { styles } from './sign-up.styles';
+import { styles } from '@/src/styles/sign-up.styles';
 
 const emailSchema = z.email();
 

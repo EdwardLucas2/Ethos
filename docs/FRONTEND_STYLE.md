@@ -34,7 +34,7 @@ React Native has no CSS — styles are JavaScript objects. Rules:
 - Always use theme constants from `constants/theme.ts` — never hardcode colours, shadows, or spacing
 - Shadows use separate RN props (`shadowColor`, `shadowOffset`, `shadowOpacity`, `shadowRadius`, `elevation`) — the theme exports pre-built objects (`theme.shadows.sm/md/lg`), spread them in
 
-**Screens** (`app/` files) keep styles in a co-located `<name>.styles.ts` file and import `{ styles }` from it. This keeps screen files focused on JSX and navigation logic. Example: `sign-up.tsx` → `sign-up.styles.ts`.
+**Screens** (`app/` files) keep styles in a `<name>.styles.ts` file under `src/styles/` and import `{ styles }` from it (`@/src/styles/<name>.styles`). This keeps screen files focused on JSX and navigation logic. Example: `app/(auth)/sign-up.tsx` → `src/styles/sign-up.styles.ts`. Do not put styles (or any other non-route module) inside `app/`: Expo Router treats every file there as a route, which logs a missing-default-export warning and breaks `expo export --platform web`.
 
 **Components** (`components/` files) keep `StyleSheet.create(...)` at the bottom of the same file — components are self-contained and the co-location is more readable at that scale.
 
@@ -114,6 +114,8 @@ Only add a comment when the **why** is non-obvious. Never comment what the code 
 ## Tests
 
 - Use RNTL. Test files are co-located: `ContractCard.test.tsx` next to `ContractCard.tsx`
+- Exception: screens. Tests and stories for files in `app/` live in `src/__tests__/` and `src/stories/` (import the screen via `@/app/...`), because Expo Router treats every file in `app/` as a route
+- RNTL v14: `render`, `renderHook`, `fireEvent` and `act` are async — always `await` them
 - Mock Orval hooks (`jest.mock('@/src/api', ...)`), not `fetch`
 - Test user-visible behaviour — rendered text, accessible labels, navigation calls — not implementation details
 - Only test components with non-trivial logic; skip pure layout wrappers

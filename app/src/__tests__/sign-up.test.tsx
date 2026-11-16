@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import SignUpScreen from '../sign-up';
+import SignUpScreen from '@/app/(auth)/sign-up';
 import { AuthError, signUp } from '@/src/services/auth';
 
 // ─── Setup ────────────────────────────────────────────────────────────────────

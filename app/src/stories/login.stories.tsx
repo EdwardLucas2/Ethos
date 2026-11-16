@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { signIn, AuthError } from '@/src/services/auth';
-import LoginScreen from './login';
+import LoginScreen from '@/app/(auth)/login';
 
 const meta: Meta<typeof LoginScreen> = {
     title: 'Screens/Auth/Login',

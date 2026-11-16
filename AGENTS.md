@@ -36,6 +36,7 @@ hooks/          - Custom hooks
 src/
   api/          - Orval-generated code (never edit manually)
   context/      - React Context providers (auth, current user)
+  styles/       - Screen style files (<screen>.styles.ts); never inside app/
 ```
 
 **`/backend` source layout**

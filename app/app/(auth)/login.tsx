@@ -18,7 +18,7 @@ import {
     View,
     type TextInputInstance,
 } from 'react-native';
-import { styles } from './login.styles';
+import { styles } from '@/src/styles/login.styles';
 
 export default function LoginScreen() {
     const { refreshSession } = useAuth();
