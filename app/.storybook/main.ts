@@ -7,6 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const config: StorybookConfig = {
     stories: ['../components/**/*.stories.@(ts|tsx)', '../src/stories/**/*.stories.@(ts|tsx)'],
+    addons: ['@storybook/addon-vitest'],
     framework: {
         name: '@storybook/react-native-web-vite',
         options: {},

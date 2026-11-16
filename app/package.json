@@ -16,7 +16,7 @@
         "test:e2e": "bash ../scripts/run-e2e.sh",
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build",
-        "test-storybook": "test-storybook --url http://localhost:6006"
+        "test-storybook": "vitest run --project=storybook"
     },
     "dependencies": {
         "@expo-google-fonts/public-sans": "^0.4.2",
@@ -50,13 +50,14 @@
     },
     "devDependencies": {
         "@react-native/jest-preset": "^0.88.1",
+        "@storybook/addon-vitest": "^10.6.7",
         "@storybook/react": "^10.6.7",
         "@storybook/react-native-web-vite": "^10.6.7",
-        "@storybook/test-runner": "^0.26.0",
         "@tanstack/eslint-plugin-query": "^5.100.9",
         "@testing-library/react-native": "^14.1.0",
         "@types/jest": "^30.0.0",
         "@types/react": "~19.3.0",
+        "@vitest/browser-playwright": "^5.1.0",
         "eslint": "^9.25.0",
         "eslint-config-expo": "~58.0.4",
         "eslint-config-prettier": "^10.1.8",
@@ -67,7 +68,8 @@
         "react-test-renderer": "^19.2.0",
         "storybook": "^10.6.7",
         "test-renderer": "^1.3.1",
-        "typescript": "~6.0.3"
+        "typescript": "~6.0.3",
+        "vitest": "^5.1.0"
     },
     "private": true
 }
