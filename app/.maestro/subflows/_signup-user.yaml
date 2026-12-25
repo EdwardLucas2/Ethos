@@ -12,22 +12,12 @@ appId: com.ethos.app
 - tapOn:
       id: 'email-input'
 - inputText: ${TEST_EMAIL}
-# autoComplete="new-password" triggers iOS's "Use Strong Password?" sheet on
-# tap. It's outside the accessibility tree and eats input while shown, so we
-# can't dismiss and type past it — instead we accept its suggestion, since no
-# test depends on the actual password value. hideKeyboard first: tapping this
-# field while another is focused otherwise silently no-ops.
-- hideKeyboard
-- tapOn:
-      id: 'password-input'
-# Coordinate tap: the sheet's button isn't in the accessibility tree
-# (1206x2622 iPhone 17 simulator).
-- tapOn:
-      point: '50%, 84%'
+- runFlow: _enter-new-password.yaml
 - tapOn:
       id: 'submit-button'
+# Post-signup "save password?" prompt: "Not Now" on iOS, "Never"/"Not now" on Android.
 - tapOn:
-      text: 'Not Now'
+      text: '(?i)(not now|never|no thanks)'
       optional: true
 - extendedWaitUntil:
       visible: 'Welcome!'
