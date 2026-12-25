@@ -24,12 +24,7 @@ appId: com.ethos.app
 - tapOn:
       id: 'email-input'
 - inputText: ${output.TEST_EMAIL}
-# See subflows/_signup-user.yaml for why this uses the OS's autofill sheet.
-- hideKeyboard
-- tapOn:
-      id: 'password-input'
-- tapOn:
-      point: '50%, 84%'
+- runFlow: subflows/_enter-new-password.yaml
 - tapOn:
       id: 'submit-button'
 - extendedWaitUntil:

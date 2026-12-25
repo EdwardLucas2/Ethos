@@ -168,3 +168,7 @@ cd app && npm test        # Frontend unit tests (RNTL)
 mvn spotless:apply        # Java format fix (backend)
 mvn spotless:check        # Java format verify (backend)
 ```
+
+# CI Infrastructure
+
+`melville` is the home server (Ubuntu, KVM) that hosts the self-hosted GitHub runner for Android E2E (`.github/workflows/e2e.yml`) and the Cloudflare Tunnel. The repo is public, so never trigger that workflow from `pull_request`/`pull_request_target`.
