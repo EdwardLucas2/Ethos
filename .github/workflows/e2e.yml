@@ -74,13 +74,29 @@ jobs:
               with:
                   version: "2.5.1"
 
+            # melville's CPU (2010 AMD Opteron) lacks SSSE3; aapt2 from AGP 8.10+
+            # (incl. the 8.12 default) dies with "Illegal instruction" compiling
+            # PNGs. 8.9.3 runs fine, so point Gradle at it. Checksum matches
+            # Google's published .sha256.
+            - name: Install aapt2 8.9.3
+              run: |
+                  d="$HOME/.cache/aapt2-8.9.3"
+                  if [ ! -x "$d/aapt2" ]; then
+                      mkdir -p "$d"
+                      curl -fsSL -o "$d/a.jar" https://dl.google.com/android/maven2/com/android/tools/build/aapt2/8.9.3-12782657/aapt2-8.9.3-12782657-linux.jar
+                      echo "8c73ebe54ab56b2d64ad499afb10f1864112b3003218befc98cd604b80c71399  $d/a.jar" | sha256sum -c -
+                      unzip -qo "$d/a.jar" aapt2 -d "$d"
+                      chmod +x "$d/aapt2"
+                  fi
+                  echo "AAPT2=$d/aapt2" >> "$GITHUB_ENV"
+
             # Gradle caches (~/.gradle) and the AVD (~/.android) persist on the
             # runner's disk, so no actions/cache is needed.
             - name: Build debug APK
               working-directory: app
               run: |
                   npx expo prebuild --platform android --clean
-                  cd android && ./gradlew assembleDebug
+                  cd android && ./gradlew assembleDebug -Pandroid.aapt2FromMavenOverride="$AAPT2"
 
             - name: Create AVD (first run only)
               uses: reactivecircus/android-emulator-runner@e89f39f1abbbd05b1113a29cf4db69e7540cae5a # v2.37.0
