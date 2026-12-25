@@ -171,4 +171,4 @@ mvn spotless:check        # Java format verify (backend)
 
 # CI Infrastructure
 
-`melville` is the home server (Ubuntu, KVM) that hosts the self-hosted GitHub runner for Android E2E (`.github/workflows/e2e.yml`) and the Cloudflare Tunnel. The repo is public, so never trigger that workflow from `pull_request`/`pull_request_target`.
+`melville` is the home server (Ubuntu, KVM) that hosts the self-hosted GitHub runner for Android E2E (`.github/workflows/e2e.yml`) and the Cloudflare Tunnel. The repo is public, so fork PRs must not reach that runner: don't add `pull_request`/`pull_request_target` triggers to it unless the job is explicitly restricted to same-repo, collaborator-authored PRs and the change has been security-reviewed.
