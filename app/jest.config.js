@@ -1,12 +1,22 @@
+const path = require('path');
+
+// Resolve expo-modules-core the way `expo` does, so this works whether npm hoists it or nests
+// it under expo/node_modules (which depends on peer-dep resolution between expo and worklets).
+const expoModulesCoreDir = path.dirname(
+    require.resolve('expo-modules-core/package.json', {
+        paths: [path.dirname(require.resolve('expo/package.json'))],
+    })
+);
+
 module.exports = {
     preset: 'jest-expo',
     testMatch: ['**/*.test.ts', '**/*.test.tsx'],
     setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/$1',
-        // npm nests expo-modules-core inside expo/ due to a worklets peer-dep conflict;
-        // point Jest at the nested copy so jest-expo's setup can find it (including sub-paths).
-        '^expo-modules-core(.*)$': '<rootDir>/node_modules/expo/node_modules/expo-modules-core$1',
+        // Point Jest at the copy of expo-modules-core that `expo` loads, so jest-expo's setup
+        // finds it (including sub-paths).
+        '^expo-modules-core(.*)$': `${expoModulesCoreDir}$1`,
     },
     // @storybook/* packages ship as ESM; add them to the transform exception list so
     // Babel processes them alongside the react-native packages jest-expo already handles.
