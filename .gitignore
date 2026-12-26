@@ -36,3 +36,7 @@ storybook-screenshots/
 
 #Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
+
+# Jazzer fuzzing
+backend/.cifuzz-corpus
+backend/crash-*

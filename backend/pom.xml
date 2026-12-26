@@ -311,7 +311,8 @@
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-surefire-plugin</artifactId>
                         <configuration>
-                            <excludes/>
+                            <!-- override, not merge: an empty <excludes/> keeps the parent's ApiFuzzer exclusion and the profile runs zero tests -->
+                            <excludes combine.self="override"/>
                             <includes>
                                 <include>**/*ApiFuzzer.java</include>
                             </includes>
