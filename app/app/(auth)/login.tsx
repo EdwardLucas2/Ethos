@@ -10,14 +10,21 @@ import { OAuthButton } from '@/components/oauth-button';
 import { colors } from '@/constants/theme';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
-import { styles } from './login.styles';
+import {
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    Text,
+    View,
+    type TextInputInstance,
+} from 'react-native';
+import { styles } from '@/src/styles/login.styles';
 
 export default function LoginScreen() {
     const { refreshSession } = useAuth();
     const router = useRouter();
 
-    const passwordRef = useRef<TextInput>(null);
+    const passwordRef = useRef<TextInputInstance>(null);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState<string | null>(null);

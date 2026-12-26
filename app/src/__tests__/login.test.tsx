@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
-import LoginScreen from '../login';
+import LoginScreen from '@/app/(auth)/login';
 import { AuthError, signIn } from '@/src/services/auth';
 
 // ─── Setup ────────────────────────────────────────────────────────────────────
@@ -51,22 +51,22 @@ beforeEach(() => {
 // ─── Tests ────────────────────────────────────────────────────────────────────
 
 describe('LoginScreen', () => {
-    it('renders email input, password input and submit button', () => {
-        render(<LoginScreen />);
+    it('renders email input, password input and submit button', async () => {
+        await render(<LoginScreen />);
         expect(screen.getByTestId('email-input')).toBeTruthy();
         expect(screen.getByTestId('password-input')).toBeTruthy();
         expect(screen.getByTestId('submit-button')).toBeTruthy();
     });
 
-    it('shows the sign-up navigation link', () => {
-        render(<LoginScreen />);
+    it('shows the sign-up navigation link', async () => {
+        await render(<LoginScreen />);
         expect(screen.getByTestId('signup-link')).toBeTruthy();
     });
 
     it('shows a validation error when fields are empty', async () => {
-        render(<LoginScreen />);
+        await render(<LoginScreen />);
 
-        fireEvent.press(screen.getByTestId('submit-button'));
+        await fireEvent.press(screen.getByTestId('submit-button'));
 
         await waitFor(() => {
             expect(screen.getByText('PLEASE ENTER YOUR EMAIL AND PASSWORD.')).toBeTruthy();
@@ -75,10 +75,10 @@ describe('LoginScreen', () => {
     });
 
     it('shows a validation error when only email is filled', async () => {
-        render(<LoginScreen />);
+        await render(<LoginScreen />);
 
-        fireEvent.changeText(screen.getByTestId('email-input'), 'test@example.com');
-        fireEvent.press(screen.getByTestId('submit-button'));
+        await fireEvent.changeText(screen.getByTestId('email-input'), 'test@example.com');
+        await fireEvent.press(screen.getByTestId('submit-button'));
 
         await waitFor(() => {
             expect(screen.getByText('PLEASE ENTER YOUR EMAIL AND PASSWORD.')).toBeTruthy();
@@ -91,10 +91,10 @@ describe('LoginScreen', () => {
             new AuthError('Invalid email or password', 'WRONG_CREDENTIALS')
         );
 
-        render(<LoginScreen />);
-        fireEvent.changeText(screen.getByTestId('email-input'), 'test@example.com');
-        fireEvent.changeText(screen.getByTestId('password-input'), 'wrongpassword');
-        fireEvent.press(screen.getByTestId('submit-button'));
+        await render(<LoginScreen />);
+        await fireEvent.changeText(screen.getByTestId('email-input'), 'test@example.com');
+        await fireEvent.changeText(screen.getByTestId('password-input'), 'wrongpassword');
+        await fireEvent.press(screen.getByTestId('submit-button'));
 
         await waitFor(() => {
             expect(screen.getByText('INVALID EMAIL OR PASSWORD')).toBeTruthy();
@@ -103,10 +103,10 @@ describe('LoginScreen', () => {
     });
 
     it('submits successfully when email has leading/trailing whitespace', async () => {
-        render(<LoginScreen />);
-        fireEvent.changeText(screen.getByTestId('email-input'), '  test@example.com  ');
-        fireEvent.changeText(screen.getByTestId('password-input'), 'password123');
-        fireEvent.press(screen.getByTestId('submit-button'));
+        await render(<LoginScreen />);
+        await fireEvent.changeText(screen.getByTestId('email-input'), '  test@example.com  ');
+        await fireEvent.changeText(screen.getByTestId('password-input'), 'password123');
+        await fireEvent.press(screen.getByTestId('submit-button'));
 
         await waitFor(() => {
             expect(screen.queryByTestId('alert-message')).toBeNull();
@@ -114,19 +114,19 @@ describe('LoginScreen', () => {
     });
 
     it('completes the loading state after a successful login', async () => {
-        render(<LoginScreen />);
-        fireEvent.changeText(screen.getByTestId('email-input'), 'test@example.com');
-        fireEvent.changeText(screen.getByTestId('password-input'), 'password123');
-        fireEvent.press(screen.getByTestId('submit-button'));
+        await render(<LoginScreen />);
+        await fireEvent.changeText(screen.getByTestId('email-input'), 'test@example.com');
+        await fireEvent.changeText(screen.getByTestId('password-input'), 'password123');
+        await fireEvent.press(screen.getByTestId('submit-button'));
 
         await waitFor(() => {
             expect(screen.getByText('CONTINUE')).toBeTruthy();
         });
     });
 
-    it('navigates to sign-up when the header SIGN UP button is pressed', () => {
-        render(<LoginScreen />);
-        fireEvent.press(screen.getByTestId('header-signup-button'));
+    it('navigates to sign-up when the header SIGN UP button is pressed', async () => {
+        await render(<LoginScreen />);
+        await fireEvent.press(screen.getByTestId('header-signup-button'));
         expect(mockReplace).toHaveBeenCalledWith('/sign-up');
     });
 });

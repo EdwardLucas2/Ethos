@@ -10,15 +10,22 @@ import { FormField } from '@/components/form-field';
 import { OAuthButton } from '@/components/oauth-button';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native';
-import { styles } from './sign-up.styles';
+import {
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    Text,
+    View,
+    type TextInputInstance,
+} from 'react-native';
+import { styles } from '@/src/styles/sign-up.styles';
 
 const emailSchema = z.email();
 
 export default function SignUpScreen() {
     const { refreshSession } = useAuth();
     const router = useRouter();
-    const passwordRef = useRef<TextInput>(null);
+    const passwordRef = useRef<TextInputInstance>(null);
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');

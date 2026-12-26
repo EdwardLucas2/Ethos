@@ -55,6 +55,8 @@ mvn verify
 ### Component Tests
 
 - **Tool:** Jest + RNTL. Files co-located with the component (`ContractCard.test.tsx` next to `ContractCard.tsx`).
+- **Screens:** tests for `app/` files go in `src/__tests__/` (not inside `app/`, where every file becomes a route).
+- **RNTL v14:** `render`, `renderHook`, `fireEvent` and `act` return promises — `await` them.
 - **Scope:** Non-trivial logic only — conditional rendering, computed values, interaction sequences. Skip pure layout wrappers.
 - **Mock Orval hooks** (`jest.mock('@/src/api', ...)`), never `fetch`.
 - **Run:** `npm test` (from `app/`)

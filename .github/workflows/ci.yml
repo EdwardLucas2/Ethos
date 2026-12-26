@@ -122,9 +122,7 @@ jobs:
 
             - name: Storybook tests
               working-directory: app
-              run: |
-                  npx http-server storybook-static -p 6006 --silent &
-                  npx wait-on tcp:6006 --timeout 60000 && npm run test-storybook
+              run: npm run test-storybook
 
             - name: Upload coverage to Codacy
               if: always()

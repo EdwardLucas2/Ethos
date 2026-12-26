@@ -3,6 +3,7 @@ import { forwardRef } from 'react';
 import {
     KeyboardTypeOptions,
     TextInput as RNTextInput,
+    type TextInputInstance,
     TextInputProps as RNTextInputProps,
     StyleSheet,
 } from 'react-native';
@@ -19,7 +20,7 @@ type TextInputProps = {
     testID?: string;
 };
 
-export const TextInput = forwardRef<RNTextInput, TextInputProps>(function TextInput(
+export const TextInput = forwardRef<TextInputInstance, TextInputProps>(function TextInput(
     {
         placeholder,
         isPassword = false,

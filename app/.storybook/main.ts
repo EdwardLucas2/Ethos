@@ -6,7 +6,8 @@ import path from 'path';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const config: StorybookConfig = {
-    stories: ['../components/**/*.stories.@(ts|tsx)', '../app/**/*.stories.@(ts|tsx)'],
+    stories: ['../components/**/*.stories.@(ts|tsx)', '../src/stories/**/*.stories.@(ts|tsx)'],
+    addons: ['@storybook/addon-vitest'],
     framework: {
         name: '@storybook/react-native-web-vite',
         options: {},
@@ -23,6 +24,11 @@ const config: StorybookConfig = {
                     'expo-router': path.resolve(__dirname, 'mocks/expo-router.tsx'),
                     // expo-haptics has no web implementation
                     'expo-haptics': path.resolve(__dirname, 'mocks/expo-haptics.ts'),
+                    // Removed in RN 0.88 but still imported by react-native-svg's web build
+                    '@react-native/assets-registry/registry': path.resolve(
+                        __dirname,
+                        'mocks/assets-registry.ts'
+                    ),
                     // AntDesign from @expo/vector-icons has no web build — stub with a text-based mock
                     '@expo/vector-icons/AntDesign': path.resolve(
                         __dirname,

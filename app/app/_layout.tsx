@@ -6,7 +6,7 @@ import {
     PublicSans_800ExtraBold,
     PublicSans_900Black,
 } from '@expo-google-fonts/public-sans';
-import { DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { DefaultTheme, ThemeProvider } from 'expo-router/react-navigation';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack, useRouter, useSegments } from 'expo-router';

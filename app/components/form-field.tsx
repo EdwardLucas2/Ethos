@@ -5,7 +5,7 @@ import {
     KeyboardTypeOptions,
     StyleSheet,
     Text,
-    TextInput as RNTextInput,
+    type TextInputInstance,
     TextInputProps,
     View,
     ViewStyle,
@@ -26,7 +26,7 @@ type FormFieldProps = {
     testID?: string;
 };
 
-export const FormField = forwardRef<RNTextInput, FormFieldProps>(function FormField(
+export const FormField = forwardRef<TextInputInstance, FormFieldProps>(function FormField(
     { label, placeholder, rightElement, containerStyle, ...inputProps },
     ref
 ) {

@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
         transform: [{ translateX: 2 }, { translateY: 2 }],
     },
     disabledOverlay: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         backgroundColor: 'rgba(200, 200, 200, 0.5)',
     },
     inner: {
