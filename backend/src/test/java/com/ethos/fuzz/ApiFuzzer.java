@@ -24,7 +24,9 @@ public class ApiFuzzer {
     // Fuzz the tag-prefix generation logic in UserService with arbitrary display names.
     // Exercises the trim/split/replaceAll/substring chain with Unicode, nulls, and
     // pathological whitespace strings.
-    @FuzzTest
+    // maxDuration only applies when JAZZER_FUZZ is set (nightly CI); otherwise this runs as a
+    // quick regression test over saved corpus/crash inputs. It can only be set here, not via a flag.
+    @FuzzTest(maxDuration = "1h")
     void fuzzTagPrefixGeneration(FuzzedDataProvider data) {
         String displayName = data.consumeRemainingAsString();
         try {

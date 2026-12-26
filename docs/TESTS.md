@@ -38,7 +38,7 @@ mvn verify
 ### Fuzz Tests — `@FuzzTest`
 
 - **Scope:** Targeted fuzzing of pure logic (e.g. tag-prefix generation in `UserService`). Static mocks only — never recreate mocks inside the fuzz loop.
-- **Run:** `mvn test -Pfuzz` (set `JAZZER_FUZZ=1` for continuous mode). Scheduled daily in CI via `fuzz.yml`.
+- **Run:** `mvn test -Pfuzz` (set `JAZZER_FUZZ=1` for continuous mode). Runs nightly (0000 UTC, 1h per run, set by `maxDuration` in `ApiFuzzer`) on the self-hosted `melville` runner via `fuzz.yml`; the corpus persists on melville between runs.
 
 ---
 
